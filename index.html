@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MabClean | Entreprise de Nettoyage Premium à Aix-en-Provence</title>
+    <meta name="description" content="MabClean - Services de nettoyage et d'entretien haut de gamme pour professionnels et particuliers à Aix-en-Provence. Devis en ligne et réservation immédiate.">
+    
+    <!-- Google Fonts: Playfair Display pour l'élégance (Titres) et Montserrat pour la clarté (Texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mab: {
+                            dark: '#111317',    // Noir profond/Anthracite (Premium)
+                            gold: '#C5A059',    // Or/Champagne (Luxe)
+                            goldlight: '#DBC38B', // Or clair pour les hovers
+                            light: '#F8F9FA',   // Gris très clair (Fonds)
+                            surface: '#1A1D24'  // Gris foncé pour les cartes sur fond noir
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animations fluides au scroll (Slide & Fade) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Arrière-plan Hero Parallax */
+        .bg-hero {
+            /* Image d'un intérieur premium très propre */
+            background-image: linear-gradient(rgba(17, 19, 23, 0.75), rgba(17, 19, 23, 0.85)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* Effet verre dépoli premium */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Remplissage d'image parfait */
+        .img-cover {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111317;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-mab-light antialiased selection:bg-mab-gold selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-mab-dark/95 backdrop-blur-md border-b border-white/5 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border border-mab-gold flex items-center justify-center shrink-0 group-hover:bg-mab-gold transition-colors duration-300">
+                    <span class="font-serif text-mab-gold group-hover:text-mab-dark text-xl font-bold transition-colors">M</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-bold text-2xl text-white tracking-wide leading-none">MABCLEAN</span>
+                    <span class="text-[10px] tracking-[0.2em] text-mab-gold uppercase font-medium mt-1">Aix-en-Provence</span>
+                </div>
+            </a>
+
+            <!-- Liens Desktop -->
+            <div class="hidden md:flex space-x-10 items-center">
+                <a href="#services" class="text-gray-300 hover:text-mab-gold transition text-sm tracking-wide font-medium">L'Expertise</a>
+                <a href="#simulateur" class="text-gray-300 hover:text-mab-gold transition text-sm tracking-wide font-medium">Devis en Ligne</a>
+                <a href="#contact" class="border border-mab-gold text-mab-gold px-6 py-2.5 hover:bg-mab-gold hover:text-mab-dark transition-all duration-300 text-sm tracking-wide font-medium">
+                    Être Rappelé
+                </a>
+            </div>
+
+            <!-- Bouton Menu Mobile -->
+            <button class="md:hidden text-white focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-mab-dark border-t border-white/10 mt-5 absolute w-full shadow-2xl">
+            <div class="px-4 pt-4 pb-6 space-y-4">
+                <a href="#services" class="block text-gray-300 hover:text-mab-gold font-medium text-lg">L'Expertise</a>
+                <a href="#simulateur" class="block text-gray-300 hover:text-mab-gold font-medium text-lg">Devis en Ligne</a>
+                <a href="#contact" class="block text-mab-gold font-medium text-lg mt-4 border border-mab-gold/30 p-3 text-center">Être Rappelé</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-hero min-h-[100svh] flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="max-w-3xl reveal">
+                <div class="inline-flex items-center gap-3 px-4 py-2 border border-mab-gold/30 bg-mab-dark/50 backdrop-blur-sm mb-8">
+                    <div class="w-2 h-2 rounded-full bg-mab-gold animate-pulse"></div>
+                    <span class="text-xs font-medium tracking-[0.15em] text-mab-gold uppercase">Service Premium à Aix-en-Provence</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white font-bold mb-6 leading-[1.1]">
+                    L'Exigence de la Propreté <span class="text-mab-gold italic font-normal block mt-2">Absolue.</span>
+                </h1>
+                
+                <p class="text-base md:text-xl text-gray-300 mb-10 font-light leading-relaxed max-w-2xl">
+                    Spécialiste de l'entretien haut de gamme pour professionnels et particuliers. MABCLEAN redéfinit les standards de propreté avec discrétion, rigueur et élégance.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#simulateur" class="bg-mab-gold text-mab-dark font-semibold px-8 py-4 text-center hover:bg-mab-goldlight transition-colors duration-300 tracking-wide text-sm">
+                        Simuler mon devis
+                    </a>
+                    <a href="#contact" class="bg-transparent border border-white text-white font-semibold px-8 py-4 text-center hover:bg-white hover:text-mab-dark transition-colors duration-300 tracking-wide text-sm">
+                        Prendre rendez-vous
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicateur de scroll -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <span class="block text-xs text-mab-gold tracking-widest uppercase mb-2">Découvrir</span>
+            <svg class="w-5 h-5 text-mab-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-mab-gold font-semibold tracking-[0.2em] uppercase text-xs mb-4">Notre Expertise</h2>
+                    <h3 class="font-serif text-3xl md:text-5xl text-mab-dark font-bold leading-tight">Des prestations sur-mesure pour espaces d'exception.</h3>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <p class="text-gray-500 max-w-md text-sm md:text-base leading-relaxed">Nous intervenons avec du matériel de pointe et des produits respectueux de vos matériaux nobles pour garantir un résultat irréprochable.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <!-- Service 1 : Professionnels -->
+                <div class="group reveal cursor-pointer">
+                    <div class="h-[400px] overflow-hidden relative mb-6">
+                        <!-- Image Bureaux Premium -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Nettoyage Bureaux" class="img-cover group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-mab-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h4 class="font-serif text-2xl text-mab-dark font-bold mb-3 group-hover:text-mab-gold transition-colors">Bureaux & Commerces</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Un environnement de travail immaculé reflète l'image de votre entreprise. Entretien régulier, désinfection et traitement des sols.</p>
+                    <span class="text-mab-gold text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                        En savoir plus <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                </div>
+
+                <!-- Service 2 : Résidentiel -->
+                <div class="group reveal delay-100 cursor-pointer">
+                    <div class="h-[400px] overflow-hidden relative mb-6">
+                        <!-- Image Maison Premium -->
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Nettoyage Résidentiel" class="img-cover group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-mab-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h4 class="font-serif text-2xl text-mab-dark font-bold mb-3 group-hover:text-mab-gold transition-colors">Résidentiel Haut de Gamme</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Confiez-nous l'entretien de votre villa ou appartement. Soin des matériaux fragiles (marbre, parquet massif), dépoussiérage minutieux.</p>
+                    <span class="text-mab-gold text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                        En savoir plus <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                </div>
+
+                <!-- Service 3 : Vitrerie & Spécifique -->
+                <div class="group reveal delay-200 cursor-pointer">
+                    <div class="h-[400px] overflow-hidden relative mb-6">
+                        <!-- Image Vitrerie / Détail -->
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80" alt="Vitrerie et Sols" class="img-cover group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-mab-dark/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h4 class="font-serif text-2xl text-mab-dark font-bold mb-3 group-hover:text-mab-gold transition-colors">Vitrerie & Sols Spécifiques</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Lavage de vitres sans traces, incluant vérandas et baies vitrées. Traitement post-chantier et remise en état des sols.</p>
+                    <span class="text-mab-gold text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                        En savoir plus <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bandeau Localisation -->
+    <section class="bg-mab-dark py-12 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 text-center reveal">
+                <svg class="w-8 h-8 text-mab-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <p class="text-white font-serif text-2xl">Intervention rapide sur <span class="text-mab-gold font-bold">Aix-en-Provence</span> et ses environs.</p>
+                <span class="hidden md:inline text-white/30">|</span>
+                <p class="text-gray-400 text-sm">31 Av. de l'Europe, 13090 Aix-en-Provence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulateur & Reservation Section -->
+    <section id="simulateur" class="py-24 md:py-32 bg-mab-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-mab-gold font-semibold tracking-[0.2em] uppercase text-xs mb-4">Gagnez du temps</h2>
+                <h3 class="font-serif text-3xl md:text-5xl text-white font-bold mb-6">Estimez & Réservez</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+                
+                <!-- Colonne de Gauche : Simulateur -->
+                <div class="reveal delay-100">
+                    <div class="glass-card p-8 md:p-10 relative">
+                        <div class="mb-8">
+                            <h4 class="font-serif text-2xl text-white font-bold mb-2">Simulateur de Devis</h4>
+                            <p class="text-gray-400 text-sm">Obtenez une estimation indicative instantanée avant d'être rappelé.</p>
+                        </div>
+
+                        <form id="sim-form" class="space-y-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Catégorie de prestation</label>
+                                <select id="sim-type" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition appearance-none rounded-none">
+                                    <option value="" class="bg-mab-dark text-gray-400">Sélectionnez un service...</option>
+                                    <option value="pro" class="bg-mab-dark">Locaux Professionnels / Bureaux</option>
+                                    <option value="perso" class="bg-mab-dark">Résidentiel Haut de Gamme</option>
+                                    <option value="vitre" class="bg-mab-dark">Nettoyage Vitrerie Seule</option>
+                                </select>
+                            </div>
+
+                            <!-- Options dynamiques -->
+                            <div id="sim-options-pro" class="hidden space-y-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Surface totale (en m²)</label>
+                                    <input type="number" id="sim-pro-area" min="20" placeholder="Ex: 150" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition rounded-none placeholder-gray-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Fréquence souhaitée</label>
+                                    <select id="sim-pro-freq" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition rounded-none">
+                                        <option value="1">Intervention unique (Ponctuelle)</option>
+                                        <option value="4">Hebdomadaire (1x/semaine)</option>
+                                        <option value="20">Quotidienne (5x/semaine)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="sim-options-perso" class="hidden space-y-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Surface du domicile (en m²)</label>
+                                    <input type="number" id="sim-perso-area" min="20" placeholder="Ex: 80" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition rounded-none placeholder-gray-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Type d'intervention</label>
+                                    <select id="sim-perso-type" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition rounded-none">
+                                        <option value="standard">Entretien classique</option>
+                                        <option value="deep">Nettoyage en profondeur (Printemps/Déménagement)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="sim-options-vitre" class="hidden space-y-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Nombre de faces vitrées</label>
+                                    <input type="number" id="sim-vitre-count" min="1" placeholder="Ex: 10" class="w-full bg-mab-surface border border-white/10 text-white py-4 px-5 focus:outline-none focus:border-mab-gold transition rounded-none placeholder-gray-600">
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="calculateQuote()" class="w-full bg-mab-gold text-mab-dark font-bold py-4 hover:bg-mab-goldlight transition-colors mt-6 uppercase tracking-widest text-xs">
+                                Calculer l'estimation
+                            </button>
+                        </form>
+
+                        <!-- Résultat -->
+                        <div id="sim-result" class="hidden mt-8 pt-8 border-t border-white/10">
+                            <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Budget Estimatif*</p>
+                            <p class="font-serif text-5xl text-mab-gold font-bold" id="sim-price">-- €</p>
+                            <p class="text-[10px] text-gray-500 mt-3 leading-relaxed">*Ce tarif est purement indicatif et ne constitue pas une offre commerciale. Un devis définitif sera établi après échange ou visite technique sur site.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne de Droite : Formulaire de Rappel -->
+                <div id="contact" class="reveal delay-200">
+                    <div class="bg-white p-8 md:p-10 relative shadow-2xl">
+                        
+                        <h4 class="font-serif text-2xl text-mab-dark font-bold mb-2">Être Rappelé</h4>
+                        <p class="text-gray-500 mb-8 text-sm">Sélectionnez un créneau, notre équipe vous contactera pour affiner votre besoin.</p>
+
+                        <form id="callback-form" class="space-y-6" onsubmit="submitCallback(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Nom complet</label>
+                                    <input type="text" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-mab-gold transition bg-transparent text-mab-dark placeholder-gray-300 rounded-none" placeholder="Jean Dupont">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Téléphone</label>
+                                    <input type="tel" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-mab-gold transition bg-transparent text-mab-dark placeholder-gray-300 rounded-none" placeholder="06 00 00 00 00">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Sujet de la demande</label>
+                                <select required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-mab-gold transition bg-transparent text-mab-dark rounded-none">
+                                    <option value="" class="text-gray-400">Précisez votre besoin...</option>
+                                    <option value="pro">Devis Locaux Professionnels</option>
+                                    <option value="perso">Devis Domicile / Résidentiel</option>
+                                    <option value="autre">Autre demande spécifique</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Date souhaitée</label>
+                                    <input type="date" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-mab-gold transition bg-transparent text-mab-dark rounded-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Créneau horaire</label>
+                                    <select required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-mab-gold transition bg-transparent text-mab-dark rounded-none">
+                                        <option value="matin">Matin (9h - 12h)</option>
+                                        <option value="midi">Midi (12h - 14h)</option>
+                                        <option value="aprem">Après-midi (14h - 18h)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-mab-dark text-white font-bold py-4 hover:bg-mab-gold transition-colors duration-300 mt-4 flex justify-center items-center gap-3 uppercase tracking-widest text-xs">
+                                Confirmer la réservation
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </form>
+
+                        <!-- Message de succès caché -->
+                        <div id="success-msg" class="hidden absolute inset-0 bg-white flex flex-col items-center justify-center p-8 text-center z-20">
+                            <div class="w-16 h-16 border-2 border-mab-gold text-mab-gold rounded-full flex items-center justify-center mb-6">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h4 class="font-serif text-2xl text-mab-dark font-bold mb-3">Demande Confirmée</h4>
+                            <p class="text-gray-500 text-sm max-w-xs mx-auto">L'équipe MABCLEAN a bien reçu votre demande. Nous vous appellerons au créneau sélectionné.</p>
+                            <button onclick="document.getElementById('success-msg').classList.add('hidden')" class="mt-8 text-xs uppercase tracking-widest text-mab-gold font-bold hover:text-mab-dark transition-colors">Retour</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-mab-dark pt-20 pb-10 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/10 pb-12">
+                
+                <!-- Info Marque -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 border border-mab-gold flex items-center justify-center shrink-0">
+                            <span class="font-serif text-mab-gold text-xl font-bold">M</span>
+                        </div>
+                        <span class="font-serif font-bold text-2xl text-white tracking-wide">MABCLEAN</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">L'art de l'entretien et de la propreté. Des prestations haut de gamme conçues pour les professionnels exigeants et les résidences d'exception.</p>
+                </div>
+
+                <!-- Contact Rapide -->
+                <div class="md:col-span-4">
+                    <h4 class="font-serif text-lg font-bold mb-6 text-white tracking-wide">Coordonnées</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-mab-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>31 Av. de l'Europe<br>13090 Aix-en-Provence</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-mab-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <a href="tel:+33628113763" class="hover:text-mab-gold transition">06 28 11 37 63</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navigation -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif text-lg font-bold mb-6 text-white tracking-wide">Plan du site</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-mab-gold transition">Accueil</a></li>
+                        <li><a href="#services" class="hover:text-mab-gold transition">Nos Services</a></li>
+                        <li><a href="#simulateur" class="hover:text-mab-gold transition">Devis & Réservation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 tracking-wider uppercase">
+                <p>&copy; 2026 MABCLEAN. Tous droits réservés.</p>
+                <p class="mt-2 md:mt-0">Design Premium par IA</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script>
+        // Navbar effet scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-3', 'shadow-2xl');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.remove('py-3', 'shadow-2xl');
+                nav.classList.add('py-5');
+            }
+        });
+
+        // Animations au scroll (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Joue l'animation une seule fois
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+
+        // Logique du Simulateur de Devis
+        const simType = document.getElementById('sim-type');
+        const optPro = document.getElementById('sim-options-pro');
+        const optPerso = document.getElementById('sim-options-perso');
+        const optVitre = document.getElementById('sim-options-vitre');
+        const simResult = document.getElementById('sim-result');
+        const simPrice = document.getElementById('sim-price');
+
+        // Changement d'affichage selon le type sélectionné
+        simType.addEventListener('change', function() {
+            optPro.classList.add('hidden');
+            optPerso.classList.add('hidden');
+            optVitre.classList.add('hidden');
+            simResult.classList.add('hidden');
+
+            if (this.value === 'pro') optPro.classList.remove('hidden');
+            if (this.value === 'perso') optPerso.classList.remove('hidden');
+            if (this.value === 'vitre') optVitre.classList.remove('hidden');
+        });
+
+        // Calcul du prix estimé
+        function calculateQuote() {
+            let price = 0;
+            const type = simType.value;
+
+            if (!type) {
+                alert("Veuillez sélectionner un type de prestation.");
+                return;
+            }
+
+            if (type === 'pro') {
+                const area = document.getElementById('sim-pro-area').value;
+                const freq = document.getElementById('sim-pro-freq').value;
+                if (!area || area < 10) return alert("Veuillez entrer une surface valide.");
+                // Formule de test : (Surface * 2.5€) * Fréquence (avec une remise si haute fréquence)
+                let basePrice = area * 2.5; 
+                price = basePrice * freq * (freq > 1 ? 0.8 : 1); // 20% de remise si contrat régulier
+            } else if (type === 'perso') {
+                const area = document.getElementById('sim-perso-area').value;
+                const persoType = document.getElementById('sim-perso-type').value;
+                if (!area || area < 10) return alert("Veuillez entrer une surface valide.");
+                // Formule de test : Surface * 3€ (standard) ou * 5€ (deep clean)
+                let multiplier = persoType === 'deep' ? 5 : 3;
+                price = area * multiplier;
+            } else if (type === 'vitre') {
+                const count = document.getElementById('sim-vitre-count').value;
+                if (!count || count < 1) return alert("Veuillez entrer un nombre de vitres.");
+                // Formule de test : 12€ par face vitrée
+                price = count * 12;
+            }
+
+            // Affichage et Animation
+            simResult.classList.remove('hidden');
+            animateValue(simPrice, 0, price, 1200);
+        }
+
+        // Animation des chiffres
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Effet easeOutCubic
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                obj.innerHTML = `~ ${Math.floor(easeOut * (end - start) + start)} €`;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Logique Formulaire de Rappel (Simulation)
+        function submitCallback(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="animate-pulse">Traitement en cours...</span>';
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            // Simule un appel réseau (1.5s)
+            setTimeout(() => {
+                document.getElementById('success-msg').classList.remove('hidden');
+                e.target.reset();
+                btn.innerHTML = originalText;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
